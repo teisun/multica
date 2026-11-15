@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  Bot,
   ChevronRight,
   Lock,
   MoreHorizontal,
@@ -46,6 +47,7 @@ import {
   ObjectProperty,
   ObjectSection,
   ObjectSectionCard,
+  ObjectSectionEmpty,
 } from "../../layout/object-page";
 import { AppLink, useNavigation } from "../../navigation";
 import { availabilityConfig, workloadConfig } from "../../agents/presence";
@@ -165,6 +167,7 @@ export function RuntimeDetail({
   return (
     <>
       <ObjectPage
+        type="runtime"
         layoutId="multica_runtime_detail_layout"
         segments={[
           { href: paths.runtimes(), label: t(($) => $.page.title) },
@@ -356,8 +359,9 @@ function RuntimeProperties({
         </ObjectProperty>
         <ObjectProperty label={t(($) => $.detail.fact_device)}>
           {device?.hostname ? (
-            <TruncatedTooltip content={device.hostname}>
-              <span className="block truncate font-mono">{device.hostname}</span>
+            <TruncatedTooltip content={device.hostname} focusable>
+              {/* The value column clips, so the focus ring draws inside. */}
+              <span className="block truncate font-mono focus-visible:ring-2 focus-visible:ring-inset">{device.hostname}</span>
             </TruncatedTooltip>
           ) : (
             <span className="text-muted-foreground">—</span>
@@ -410,9 +414,7 @@ export function ServingAgentList({
   const { t: tAgents } = useT("agents");
   if (agents.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed px-4 py-6 text-center text-caption text-muted-foreground">
-        {t(($) => $.detail.no_agents)}
-      </p>
+      <ObjectSectionEmpty icon={Bot} description={t(($) => $.detail.no_agents)} />
     );
   }
   return (

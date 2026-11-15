@@ -1,8 +1,11 @@
 | Owner | Update Time | State | Branch | Cov% |
 | :--- | :--- | :--- | :--- | :--- |
-| Tomcat Agent | 2026-11-15 13:22 +0800 | ACTIVE | feat/tomcat-agent | - |
+| Tomcat Agent | 2026-11-15 16:59 +0800 | ACTIVE | feat/tomcat-agent | - |
 
 ### DONE
+
+- Sync upstream `main` at `a9391290453268edf2d5bf249bc0f405b544859b` into fork `main`, then merge it into `feat/tomcat-agent`. Preserve Tomcat discovery, ACP effort, cleanup behavior and the sidebar notification fix alongside upstream changes.
+- Resolve the four text conflicts and move the fork's colliding migration `607` to `660`. Align both migration directions with current supported upstream families, preserve historical `584`/`607` ledger entries, and update the existing migration regressions without executing them.
 
 - Discover Tomcat's existing `supportedReasoningLevels` and `defaultModelId` through `serve models`, preserving model IDs, credential filtering and command identity. Register only Tomcat's dynamic thinking capability; do not change other providers or invent tiers.
 - Apply the saved model before session-local effort and require confirmation before sending a prompt. Empty effort clears the override with `default`; unsupported, rejected or unconfirmed non-empty effort fails without prompting or silently creating a replacement session.
@@ -27,6 +30,7 @@ No new Multica production interface fields. Native argument rejection now retain
 
 | Scope | Result | Evidence and boundary |
 | :--- | :--- | :--- |
+| Upstream synchronization | Go packages, API/CLI consumer builds, conflicted TSX lint and static merge checks passed; no test suites run | `1794733133890-aumrcx`: agent/execenv/migrate build; `1794733258702-qmkwnh`: API and CLI build; `1794733133979-ub346g`: focused ESLint; `1794733339226-akgs5n`: unique migration prefixes, provider sets, retained fork files, gofmt and whitespace. Earlier functional results below predate this merge; SQL execution and UI acceptance were not rerun |
 | Current reasoning integration | Focused guarded race and real cross-repository ACP checks passed during implementation | `1794673959317-ia8m5o` and the sibling Tomcat acceptance records; no fresh test execution during this commit operation |
 | Current browser journey | Final r11 passed; three completed tasks in one session, actual effort high/low/high | 13 final Multica PNG/ARIA/console groups; related VS Code DevHost evidence is separate, not a full notification-chain claim |
 | Commit-stage checks | User requested no tests; version/diff/whitespace/scope checks only | Earlier implementation results are reused, coverage is not measured; no repository-wide green claim |
@@ -36,7 +40,7 @@ No new Multica production interface fields. Native argument rejection now retain
 | Single-entry guide | Existing `#start`, status/stop/logs commands and persistent `--profile` flag checked against source | `cmd_daemon.go:46-74,1407-1411`, `main.go:47` and unchanged `tomcat_config.md:123`; no daemon stopped or configuration changed |
 | Cross-repository / UI / paid models | Not rerun for this scoped exit-classification fix | No provider wire, daemon, service or UI changes; historical evidence remains in the reports below, not a fresh acceptance claim |
 
-Historical and current local evidence remains in the sibling Tomcat checkout under `.agents/acceptance/multica-plan-collaboration/`, `.agents/acceptance/multica-tomcat-remediation/` and `.agents/acceptance/multica-reasoning/`. The user authorized committing all related adapter, regression and status changes locally, without running tests again. This plan's feature and adaptation bundle acceptance is complete; unrelated repository-wide failures retain their original results and are not a prerequisite for closing this plan. Coverage was not measured, so no numeric coverage is claimed. No dependency changes, push, release, installation, real-model request or shared-service restart is performed.
+Historical and current local evidence remains in the sibling Tomcat checkout under `.agents/acceptance/multica-plan-collaboration/`, `.agents/acceptance/multica-tomcat-remediation/` and `.agents/acceptance/multica-reasoning/`. The user authorized committing all related adapter, regression and status changes locally, without running tests again. This plan's feature and adaptation bundle acceptance is complete; unrelated repository-wide failures retain their original results and are not a prerequisite for closing this plan. Coverage was not measured, so no numeric coverage is claimed. That earlier local-only reasoning delivery did not change dependencies, push, release, install, call a real model or restart a shared service. The later upstream synchronization includes upstream dependency updates and normal branch pushes; it does not install, migrate the running database or restart services.
 
 ### BLOCKED
 

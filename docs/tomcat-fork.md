@@ -1,12 +1,13 @@
 # Tomcat fork workflow
 
 ```text
-multica-ai/multica (upstream/main)
-          | fetch + merge
+multica-ai/multica (main)
+          | fetch + fast-forward
           v
-feat/tomcat-agent -- validate + push --> teisun/multica (origin)
-          ^                                  |
-          +------------ fetch + merge --------+
+teisun/multica (main, upstream-only)
+          | merge + resolve conflicts
+          v
+teisun/multica (feat/tomcat-agent, Tomcat integration)
 ```
 
 Use `feat/tomcat-agent` for the Tomcat integration. The fork's default `main`
@@ -29,15 +30,24 @@ or force-push to discard either side's work.
 ## Updates from the source project
 
 ```sh
-git fetch upstream
-git merge upstream/main
+git fetch origin
+git switch main
+git merge --ff-only origin/main
+git fetch --no-tags git@github.com:multica-ai/multica.git main
+git merge --ff-only FETCH_HEAD
+git push origin main
+git switch feat/tomcat-agent
+git merge --ff-only origin/feat/tomcat-agent
+git merge main
 # Resolve conflicts and validate before uploading.
-git push origin HEAD:refs/heads/feat/tomcat-agent
+git push origin feat/tomcat-agent
 ```
 
-`origin` is `https://github.com/teisun/multica.git`; `upstream` is
-`https://github.com/multica-ai/multica.git`. The repository-local push default is
-`origin`. Push only the integration branch, not backup references or tags.
+`origin` is `git@github.com:teisun/multica.git`; the source repository is
+`git@github.com:multica-ai/multica.git`. Fetching the source URL does not require
+an `upstream` remote. Stop and inspect any refused fast-forward rather than
+resetting or force-pushing. Push only `main` and `feat/tomcat-agent`, not backup
+references or tags.
 
 ## Runtime and database boundaries
 
@@ -49,12 +59,13 @@ git push origin HEAD:refs/heads/feat/tomcat-agent
 - Back up the existing instance's database, configuration and uploads before
   upgrading. Rehearse migrations on a restored copy; never substitute an empty
   database for the existing instance.
-- The Tomcat whitelist migration is now `607_runtime_profile_add_tomcat`, after
-  the frozen upstream sequence through `606`. Existing
-  `584_runtime_profile_add_tomcat` ledger entries remain intact; the normal runner
-  records the new migration separately. The whitelist retains upstream providers,
-  including Devin. A down migration preserves old rows but stops accepting new
-  Tomcat writes.
+- The Tomcat whitelist migration is `660_runtime_profile_add_tomcat`, after
+  the upstream sequence through `659`; upstream now owns numeric prefix `607`.
+  Existing `584_runtime_profile_add_tomcat` and `607_runtime_profile_add_tomcat`
+  ledger entries remain intact; the runner keys by the full filename stem and
+  records `660` separately. The whitelist matches the current supported protocol
+  families, including ZCode, Droid, Amp and MuseApp. A down migration preserves
+  old rows and upstream families but stops accepting new Tomcat writes.
 - A provider terminal response is not the same as confirmed cleanup. If the
   forwarder cannot acknowledge shutdown within the host's bounded handoff, the
   existing `cleanup_unconfirmed` path preserves the worktree and blocks automatic

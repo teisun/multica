@@ -409,6 +409,10 @@ func skillsDirPath(workDir, provider string) string {
 	case "qwen":
 		// Qwen Code discovers project-level skills from .qwen/skills/ in the workdir.
 		return filepath.Join(workDir, ".qwen", "skills")
+	case "amp":
+		return filepath.Join(workDir, ".agents", "skills")
+	case "droid":
+		return filepath.Join(workDir, ".factory", "skills")
 	case "qwenpaw":
 		// QwenPaw discovers workspace-level skills from <workDir>/skill_pool/.
 		// See get_workspace_skills_dir in QwenPaw's skill_system/store.py.
@@ -420,6 +424,8 @@ func skillsDirPath(workDir, provider string) string {
 		return filepath.Join(workDir, ".agents", "skills")
 	case "devin":
 		return filepath.Join(workDir, ".devin", "skills")
+	case "zcode":
+		return filepath.Join(workDir, ".zcode", "skills")
 	case "muse":
 		// Muse's native project root: https://meta-models.github.io/muse-code-sdk/next/guides/extend/skills/
 		return filepath.Join(workDir, ".agents", "skills")
