@@ -241,7 +241,7 @@ const CONTROLS: Entry[] = [
   ["switch-unchecked-thumb", "Thumb of a switch that is off.", "var(--background)", "var(--foreground)"],
   ["switch-border-color", "Outline of a switch, on or off.", "transparent"],
   ["popover-radius", "Popovers.", "var(--radius)"],
-  ["floating-border-color", "Hairline around layers that float over the page without a backdrop: menus, popovers, select lists and floating panels.", "color-mix(in oklab, var(--surface-border), var(--foreground) 6%)"],
+  ["floating-border-color", "Hairline around layers that float over the page: menus, popovers, select lists, floating panels, dialogs and alert dialogs.", "color-mix(in oklab, var(--surface-border), var(--foreground) 6%)"],
   ["dialog-radius", "Dialogs and alert dialogs.", "calc(var(--radius) * 1.5)"],
   ["tooltip-radius", "Tooltips.", "var(--radius)"],
   ["avatar-radius", "Avatars. Set a length for square avatars.", "calc(infinity * 1px)"],
@@ -283,7 +283,7 @@ const LAYOUT: Entry[] = [
   ["space-lg", "Spacing step: an object page's side padding, the issue page's top padding on phones.", "1.5rem"],
   ["space-xl", "Spacing step: an object page's top padding, the issue page's padding.", "2rem"],
   ["page-padding-x", "Side padding of page headers, the toolbars under them and full-width lists.", "var(--space-md, 1rem)"],
-  ["sidebar-panel-width", "Starting width of the navigation panel, kept between 200px and 320px. Once the person drags its edge, their width wins.", "240px"],
+  ["sidebar-panel-width", "Starting width of the navigation panel, kept between 200px and 320px. Once the person drags its edge, their width wins.", "280px"],
   ["content-max-width", "Widest the reading column gets on an issue page and in chat.", "clamp(56rem, 70cqi, 70rem)"],
   ["object-page-max-width", "Widest the body of a project, agent, squad, runtime or other object page gets.", "760px"],
 ];

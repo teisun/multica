@@ -51,7 +51,7 @@ references or tags.
 
 ## Runtime and database boundaries
 
-- Use an ACP-enabled Tomcat CLI (minimum declared version `0.1.80`); version alone
+- Use an ACP-enabled Tomcat CLI (minimum declared version `0.1.97`); version alone
   is not a capability check. `MULTICA_TOMCAT_PATH` and `MULTICA_TOMCAT_MODEL` select
   the executable and optional model. Tasks require an explicit absolute workspace.
 - Runtime instructions and skills use `AGENTS.md` and `.agents/skills`. Existing
@@ -59,13 +59,11 @@ references or tags.
 - Back up the existing instance's database, configuration and uploads before
   upgrading. Rehearse migrations on a restored copy; never substitute an empty
   database for the existing instance.
-- The Tomcat whitelist migration is `660_runtime_profile_add_tomcat`, after
-  the upstream sequence through `659`; upstream now owns numeric prefix `607`.
-  Existing `584_runtime_profile_add_tomcat` and `607_runtime_profile_add_tomcat`
-  ledger entries remain intact; the runner keys by the full filename stem and
-  records `660` separately. The whitelist matches the current supported protocol
-  families, including ZCode, Droid, Amp and MuseApp. A down migration preserves
-  old rows and upstream families but stops accepting new Tomcat writes.
+- The Tomcat whitelist migration is `762_runtime_profile_add_tomcat`. Existing
+  Tomcat entries at `584`, `607`, and `660` stay in the ledger. The runner keys
+  by full filename stem, so upstream's `660_inbox_item_snoozed_at` still runs.
+  This fork retains its existing protocol families, including MuseApp. Rolling
+  back `762` preserves existing rows but stops accepting new Tomcat writes.
 - A provider terminal response is not the same as confirmed cleanup. If the
   forwarder cannot acknowledge shutdown within the host's bounded handoff, the
   existing `cleanup_unconfirmed` path preserves the worktree and blocks automatic
