@@ -15,14 +15,16 @@ func TestTomcatUpgradePreservesOldMigrationLedgerAndProfiles(t *testing.T) {
 	pool := openTestPoolWithSearchPath(t, schema)
 	if _, err := pool.Exec(ctx, `
  CREATE TABLE inbox_item (id integer);
+ CREATE TABLE issue (id integer, workspace_id integer, parent_issue_id integer, stage integer);
+ CREATE TABLE issue_blocker (workspace_id integer, issue_id integer, blocker_issue_id integer);
  CREATE TABLE runtime_profile (protocol_family text NOT NULL);
  INSERT INTO runtime_profile VALUES ('tomcat');
  CREATE TABLE schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now());
- INSERT INTO schema_migrations (version) VALUES ('584_runtime_profile_add_tomcat'), ('607_runtime_profile_add_tomcat'), ('660_runtime_profile_add_tomcat');
+ INSERT INTO schema_migrations (version) VALUES ('584_runtime_profile_add_tomcat'), ('607_runtime_profile_add_tomcat'), ('660_runtime_profile_add_tomcat'), ('762_runtime_profile_add_tomcat');
  `); err != nil {
 		t.Fatal(err)
 	}
-	versions := []string{"593_runtime_profile_add_devin", "656_runtime_profile_add_amp", "660_inbox_item_snoozed_at", "762_runtime_profile_add_tomcat"}
+	versions := []string{"593_runtime_profile_add_devin", "656_runtime_profile_add_amp", "660_inbox_item_snoozed_at", "762_issue_blocker_stage_covers_manual", "764_runtime_profile_add_tomcat"}
 	options := runOptions{
 		Direction: "up", Files: realMigrationFiles(t, versions, "up"),
 		SchemaMigrationsTable: schema + ".schema_migrations",
@@ -33,9 +35,9 @@ func TestTomcatUpgradePreservesOldMigrationLedgerAndProfiles(t *testing.T) {
 			t.Fatalf("upgrade pass %d: %v", pass, err)
 		}
 	}
-	assertSourceContextMigrationLedger(t, pool, schema, append(versions, "584_runtime_profile_add_tomcat", "607_runtime_profile_add_tomcat", "660_runtime_profile_add_tomcat"), true)
+	assertSourceContextMigrationLedger(t, pool, schema, append(versions, "584_runtime_profile_add_tomcat", "607_runtime_profile_add_tomcat", "660_runtime_profile_add_tomcat", "762_runtime_profile_add_tomcat"), true)
 	var count int
-	if err := pool.QueryRow(ctx, `SELECT count(*) FROM schema_migrations`).Scan(&count); err != nil || count != len(versions)+3 {
+	if err := pool.QueryRow(ctx, `SELECT count(*) FROM schema_migrations`).Scan(&count); err != nil || count != len(versions)+4 {
 		t.Fatalf("ledger count=%d err=%v", count, err)
 	}
 	if err := pool.QueryRow(ctx, `SELECT count(*) FROM runtime_profile WHERE protocol_family='tomcat'`).Scan(&count); err != nil || count != 1 {

@@ -59,11 +59,11 @@ references or tags.
 - Back up the existing instance's database, configuration and uploads before
   upgrading. Rehearse migrations on a restored copy; never substitute an empty
   database for the existing instance.
-- The Tomcat whitelist migration is `762_runtime_profile_add_tomcat`. Existing
-  Tomcat entries at `584`, `607`, and `660` stay in the ledger. The runner keys
-  by full filename stem, so upstream's `660_inbox_item_snoozed_at` still runs.
+- The Tomcat whitelist migration is `764_runtime_profile_add_tomcat`. Existing
+  Tomcat entries at `584`, `607`, `660`, and `762` stay in the ledger. The runner
+  keys by full filename stem, so upstream's migrations at `660` and `762` still run.
   This fork retains its existing protocol families, including MuseApp. Rolling
-  back `762` preserves existing rows but stops accepting new Tomcat writes.
+  back `764` preserves existing rows but stops accepting new Tomcat writes.
 - A provider terminal response is not the same as confirmed cleanup. If the
   forwarder cannot acknowledge shutdown within the host's bounded handoff, the
   existing `cleanup_unconfirmed` path preserves the worktree and blocks automatic
